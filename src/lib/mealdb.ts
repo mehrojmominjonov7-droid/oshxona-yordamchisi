@@ -73,7 +73,7 @@ function toRecipe(m: RawMeal): Recipe {
 }
 
 export async function searchByName(q: string) {
-  return (await get("search.php?s=" + encodeURIComponent(q))).map(toSummary);
+  return (await get("search.php?s=" + encodeURIComponent(q))).map((m) => toSummary(m));
 }
 
 export async function filterByIngredient(fridgeKey: string) {

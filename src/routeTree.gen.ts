@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MuzlatkichRouteImport } from './routes/muzlatkich'
+import { Route as XaridRouteImport } from './routes/xarid'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MuzlatkichRoute = MuzlatkichRouteImport.update({
+  id: '/muzlatkich',
+  path: '/muzlatkich',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const XaridRoute = XaridRouteImport.update({
+  id: '/xarid',
+  path: '/xarid',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/muzlatkich': typeof MuzlatkichRoute
+  '/xarid': typeof XaridRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/muzlatkich': typeof MuzlatkichRoute
+  '/xarid': typeof XaridRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/muzlatkich': typeof MuzlatkichRoute
+  '/xarid': typeof XaridRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/muzlatkich' | '/xarid'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/muzlatkich' | '/xarid'
+  id: '__root__' | '/' | '/muzlatkich' | '/xarid'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MuzlatkichRoute: typeof MuzlatkichRoute
+  XaridRoute: typeof XaridRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/muzlatkich': {
+      id: '/muzlatkich'
+      path: '/muzlatkich'
+      fullPath: '/muzlatkich'
+      preLoaderRoute: typeof MuzlatkichRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/xarid': {
+      id: '/xarid'
+      path: '/xarid'
+      fullPath: '/xarid'
+      preLoaderRoute: typeof XaridRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MuzlatkichRoute: MuzlatkichRoute,
+  XaridRoute: XaridRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

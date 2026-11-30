@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Recipe catalog is bundled in src/lib with Uzbek-only content; why: search must cover every dish and show no English API text.
+- Fridge-to-recipe matching compares normalized Uzbek ingredient text; why: users may add any searched or typed product.
+- Service worker uses vite-plugin-pwa with guarded registration in src/lib/pwa.ts; why: offline support must never affect previews.
+- Source file names use lowercase kebab-case; why: imports must stay case-safe.

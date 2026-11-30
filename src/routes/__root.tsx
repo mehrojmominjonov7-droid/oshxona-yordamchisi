@@ -9,9 +9,10 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { initializePwa } from "../lib/pwa";
 
-import { AppNav } from "../components/AppNav";
-import { RecipeDetail } from "../components/RecipeDetail";
+import { AppNav } from "../components/app-nav";
+import { RecipeDetail } from "../components/recipe-detail";
 import { Toaster } from "../components/ui/sonner";
 import { StoreProvider } from "../lib/store";
 import appCss from "../styles.css?url";
@@ -22,16 +23,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Sahifa topilmadi</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          Siz izlagan sahifa mavjud emas.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Bosh sahifa
           </Link>
         </div>
       </div>
@@ -50,10 +51,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Sahifa yuklanmadi
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Xatolik yuz berdi. Qayta urinib ko'ring.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -63,13 +64,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Qayta urinish
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Bosh sahifa
           </a>
         </div>
       </div>
@@ -87,7 +88,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Nima Pishiray? — Bugun nima pishiramiz?" },
       { name: "description", content: "Muzlatkichingizdagi masalliqlardan milliy va dunyo taomlari retseptlari, videolar va xarid ro'yxati." },
-      { name: "author", content: "Lovable" },
+      { name: "theme-color", content: "#ea6a1f" },
+      { name: "apple-mobile-web-app-title", content: "Nima Pishiray?" },
       { property: "og:title", content: "Nima Pishiray?" },
       { property: "og:description", content: "Muzlatkichingizdagi masalliqlardan milliy va dunyo taomlari retseptlari, videolar va xarid ro'yxati." },
       { property: "og:type", content: "website" },
@@ -102,6 +104,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.json" },
+      { rel: "apple-touch-icon", href: "/icon-192.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -126,6 +130,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    void initializePwa();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

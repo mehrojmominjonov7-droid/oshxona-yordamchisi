@@ -10,16 +10,16 @@ import palov from "@/assets/r-palov.jpg";
 import quymoq from "@/assets/r-quymoq.jpg";
 import type { Recipe } from "./types";
 
-const base = { source: "local" as const, cuisine: "O'zbek" };
+const base = { source: "local" as const, cuisine: "O'zbekiston" };
 
 export const LOCAL_RECIPES: Recipe[] = [
   {
-    ...base, id: "l-qovurma", title: "Tuxum va kartoshkali qovurma", image: qovurma, time: 20, easy: true, category: "Nonushta",
+    ...base, id: "l-qovurma", title: "Tuxum va kartoshkali qovurma", image: qovurma, time: 20, easy: true, kind: "Quyuq ovqat" as const,
     ingredients: [
-      { name: "Kartoshka", measure: "4 dona", key: "Kartoshka" },
-      { name: "Tuxum", measure: "3 dona", key: "Tuxum" },
-      { name: "Piyoz", measure: "1 dona", key: "Piyoz" },
-      { name: "Yog'", measure: "3 osh qoshiq", key: "Yog'" },
+      { name: "Kartoshka", measure: "4 dona" },
+      { name: "Tuxum", measure: "3 dona" },
+      { name: "Piyoz", measure: "1 dona" },
+      { name: "Yog'", measure: "3 osh qoshiq" },
       { name: "Tuz, murch", measure: "ta'bga ko'ra" },
     ],
     steps: [
@@ -31,14 +31,14 @@ export const LOCAL_RECIPES: Recipe[] = [
     ],
   },
   {
-    ...base, id: "l-makaron", title: "Tez tayyor bo'ladigan tovuqli makaron", image: makaron, time: 25, easy: true, category: "Asosiy taom",
+    ...base, id: "l-makaron", title: "Tez tayyor bo'ladigan tovuqli makaron", image: makaron, time: 25, easy: true, kind: "Quyuq ovqat" as const,
     ingredients: [
-      { name: "Makaron", measure: "300 g", key: "Makaron" },
-      { name: "Tovuq go'shti", measure: "300 g", key: "Tovuq go'shti" },
-      { name: "Sut", measure: "1 stakan", key: "Sut" },
-      { name: "Pishloq", measure: "50 g", key: "Pishloq" },
-      { name: "Sarimsoq", measure: "2 bo'lak", key: "Sarimsoq" },
-      { name: "Yog'", measure: "2 osh qoshiq", key: "Yog'" },
+      { name: "Makaron", measure: "300 g" },
+      { name: "Tovuq go'shti", measure: "300 g" },
+      { name: "Sut", measure: "1 stakan" },
+      { name: "Pishloq", measure: "50 g" },
+      { name: "Sarimsoq", measure: "2 bo'lak" },
+      { name: "Yog'", measure: "2 osh qoshiq" },
       { name: "Tuz, murch", measure: "ta'bga ko'ra" },
     ],
     steps: [
@@ -50,12 +50,12 @@ export const LOCAL_RECIPES: Recipe[] = [
     ],
   },
   {
-    ...base, id: "l-pyure", title: "Kartoshka pyuresi", image: pyure, time: 25, easy: true, category: "Garnir",
+    ...base, id: "l-pyure", title: "Kartoshka pyuresi", image: pyure, time: 25, easy: true, kind: "Quyuq ovqat" as const,
     ingredients: [
-      { name: "Kartoshka", measure: "6 dona", key: "Kartoshka" },
-      { name: "Sut", measure: "150 ml", key: "Sut" },
-      { name: "Saryog'", measure: "40 g", key: "Saryog'" },
-      { name: "Ko'katlar (shivit)", measure: "bir dasta", key: "Ko'katlar" },
+      { name: "Kartoshka", measure: "6 dona" },
+      { name: "Sut", measure: "150 ml" },
+      { name: "Saryog'", measure: "40 g" },
+      { name: "Ko'katlar (shivit)", measure: "bir dasta" },
       { name: "Tuz", measure: "ta'bga ko'ra" },
     ],
     steps: [
@@ -66,14 +66,14 @@ export const LOCAL_RECIPES: Recipe[] = [
     ],
   },
   {
-    ...base, id: "l-omlet", title: "Sabzavotli omlet", image: omlet, time: 15, easy: true, category: "Nonushta",
+    ...base, id: "l-omlet", title: "Sabzavotli omlet", image: omlet, time: 15, easy: true, kind: "Quyuq ovqat" as const,
     ingredients: [
-      { name: "Tuxum", measure: "4 dona", key: "Tuxum" },
-      { name: "Sut", measure: "50 ml", key: "Sut" },
-      { name: "Pomidor", measure: "1 dona", key: "Pomidor" },
-      { name: "Bulg'or qalampiri", measure: "1 dona", key: "Bulg'or qalampiri" },
-      { name: "Ko'katlar", measure: "bir siqim", key: "Ko'katlar" },
-      { name: "Yog'", measure: "1 osh qoshiq", key: "Yog'" },
+      { name: "Tuxum", measure: "4 dona" },
+      { name: "Sut", measure: "50 ml" },
+      { name: "Pomidor", measure: "1 dona" },
+      { name: "Bulg'or qalampiri", measure: "1 dona" },
+      { name: "Ko'katlar", measure: "bir siqim" },
+      { name: "Yog'", measure: "1 osh qoshiq" },
       { name: "Tuz", measure: "chimdim" },
     ],
     steps: [
@@ -84,15 +84,15 @@ export const LOCAL_RECIPES: Recipe[] = [
     ],
   },
   {
-    ...base, id: "l-zapekanka", title: "Qiyma va kartoshkali zapekanka", image: zapekanka, time: 60, easy: false, category: "Asosiy taom",
+    ...base, id: "l-zapekanka", title: "Qiyma va kartoshkali zapekanka", image: zapekanka, time: 60, easy: false, kind: "Quyuq ovqat" as const,
     ingredients: [
-      { name: "Kartoshka", measure: "6 dona", key: "Kartoshka" },
-      { name: "Qiyma", measure: "400 g", key: "Qiyma" },
-      { name: "Piyoz", measure: "2 dona", key: "Piyoz" },
-      { name: "Pishloq", measure: "100 g", key: "Pishloq" },
-      { name: "Tuxum", measure: "2 dona", key: "Tuxum" },
-      { name: "Sut", measure: "100 ml", key: "Sut" },
-      { name: "Yog'", measure: "2 osh qoshiq", key: "Yog'" },
+      { name: "Kartoshka", measure: "6 dona" },
+      { name: "Qiyma", measure: "400 g" },
+      { name: "Piyoz", measure: "2 dona" },
+      { name: "Pishloq", measure: "100 g" },
+      { name: "Tuxum", measure: "2 dona" },
+      { name: "Sut", measure: "100 ml" },
+      { name: "Yog'", measure: "2 osh qoshiq" },
       { name: "Tuz, murch, ziravorlar", measure: "ta'bga ko'ra" },
     ],
     steps: [
@@ -104,13 +104,13 @@ export const LOCAL_RECIPES: Recipe[] = [
     ],
   },
   {
-    ...base, id: "l-shorva", title: "Tovuq sho'rva", image: shorva, time: 50, easy: true, category: "Suyuq taom",
+    ...base, id: "l-shorva", title: "Tovuq sho'rva", image: shorva, time: 50, easy: true, kind: "Suyuq ovqat" as const,
     ingredients: [
-      { name: "Tovuq go'shti", measure: "500 g", key: "Tovuq go'shti" },
-      { name: "Kartoshka", measure: "3 dona", key: "Kartoshka" },
-      { name: "Sabzi", measure: "2 dona", key: "Sabzi" },
-      { name: "Piyoz", measure: "1 dona", key: "Piyoz" },
-      { name: "Ko'katlar", measure: "bir dasta", key: "Ko'katlar" },
+      { name: "Tovuq go'shti", measure: "500 g" },
+      { name: "Kartoshka", measure: "3 dona" },
+      { name: "Sabzi", measure: "2 dona" },
+      { name: "Piyoz", measure: "1 dona" },
+      { name: "Ko'katlar", measure: "bir dasta" },
       { name: "Suv", measure: "2 litr" },
       { name: "Tuz, zira", measure: "ta'bga ko'ra" },
     ],
@@ -122,14 +122,14 @@ export const LOCAL_RECIPES: Recipe[] = [
     ],
   },
   {
-    ...base, id: "l-lavash", title: "Pishloqli lavash (sendvich)", image: lavash, time: 15, easy: true, category: "Gazak",
+    ...base, id: "l-lavash", title: "Pishloqli lavash (sendvich)", image: lavash, time: 15, easy: true, kind: "Xamirli ovqat" as const,
     ingredients: [
       { name: "Lavash", measure: "2 dona" },
-      { name: "Pishloq", measure: "100 g", key: "Pishloq" },
-      { name: "Kolbasa yoki tovuq go'shti", measure: "100 g", key: "Kolbasa" },
-      { name: "Pomidor", measure: "1 dona", key: "Pomidor" },
-      { name: "Ko'katlar", measure: "bir siqim", key: "Ko'katlar" },
-      { name: "Qatiq yoki mayonez", measure: "2 osh qoshiq", key: "Qatiq/Kefir" },
+      { name: "Pishloq", measure: "100 g" },
+      { name: "Kolbasa yoki tovuq go'shti", measure: "100 g" },
+      { name: "Pomidor", measure: "1 dona" },
+      { name: "Ko'katlar", measure: "bir siqim" },
+      { name: "Qatiq yoki mayonez", measure: "2 osh qoshiq" },
     ],
     steps: [
       { text: "Lavashni yoyib, qatiq yoki mayonez surting." },
@@ -139,16 +139,16 @@ export const LOCAL_RECIPES: Recipe[] = [
     ],
   },
   {
-    ...base, id: "l-dimlama", title: "Karamli dimlama", image: dimlama, time: 90, easy: false, category: "Asosiy taom",
+    ...base, id: "l-dimlama", title: "Karamli dimlama", image: dimlama, time: 90, easy: false, kind: "Quyuq ovqat" as const,
     ingredients: [
-      { name: "Mol go'shti", measure: "500 g", key: "Mol go'shti" },
-      { name: "Karam", measure: "yarim bosh", key: "Karam" },
-      { name: "Kartoshka", measure: "5 dona", key: "Kartoshka" },
-      { name: "Sabzi", measure: "2 dona", key: "Sabzi" },
-      { name: "Piyoz", measure: "2 dona", key: "Piyoz" },
-      { name: "Pomidor", measure: "2 dona", key: "Pomidor" },
-      { name: "Bulg'or qalampiri", measure: "1 dona", key: "Bulg'or qalampiri" },
-      { name: "Yog'", measure: "3 osh qoshiq", key: "Yog'" },
+      { name: "Mol go'shti", measure: "500 g" },
+      { name: "Karam", measure: "yarim bosh" },
+      { name: "Kartoshka", measure: "5 dona" },
+      { name: "Sabzi", measure: "2 dona" },
+      { name: "Piyoz", measure: "2 dona" },
+      { name: "Pomidor", measure: "2 dona" },
+      { name: "Bulg'or qalampiri", measure: "1 dona" },
+      { name: "Yog'", measure: "3 osh qoshiq" },
       { name: "Tuz, zira", measure: "ta'bga ko'ra" },
     ],
     steps: [
@@ -160,14 +160,14 @@ export const LOCAL_RECIPES: Recipe[] = [
     ],
   },
   {
-    ...base, id: "l-palov", title: "Guruchli tez palov", image: palov, time: 60, easy: false, category: "Asosiy taom",
+    ...base, id: "l-palov", title: "Guruchli tez palov", image: palov, time: 60, easy: false, kind: "Quyuq ovqat" as const,
     ingredients: [
-      { name: "Guruch", measure: "2 stakan", key: "Guruch" },
-      { name: "Mol go'shti", measure: "400 g", key: "Mol go'shti" },
-      { name: "Sabzi", measure: "500 g", key: "Sabzi" },
-      { name: "Piyoz", measure: "1 dona", key: "Piyoz" },
-      { name: "Sarimsoq", measure: "1 bosh", key: "Sarimsoq" },
-      { name: "Yog'", measure: "100 ml", key: "Yog'" },
+      { name: "Guruch", measure: "2 stakan" },
+      { name: "Mol go'shti", measure: "400 g" },
+      { name: "Sabzi", measure: "500 g" },
+      { name: "Piyoz", measure: "1 dona" },
+      { name: "Sarimsoq", measure: "1 bosh" },
+      { name: "Yog'", measure: "100 ml" },
       { name: "Zira, tuz", measure: "ta'bga ko'ra" },
     ],
     steps: [
@@ -180,14 +180,14 @@ export const LOCAL_RECIPES: Recipe[] = [
     ],
   },
   {
-    ...base, id: "l-quymoq", title: "Tvorogli quymoq", image: quymoq, time: 20, easy: true, category: "Nonushta",
+    ...base, id: "l-quymoq", title: "Tvorogli quymoq", image: quymoq, time: 20, easy: true, kind: "Desert" as const,
     ingredients: [
-      { name: "Tvorog", measure: "400 g", key: "Tvorog" },
-      { name: "Tuxum", measure: "1 dona", key: "Tuxum" },
-      { name: "Un", measure: "3 osh qoshiq", key: "Un" },
+      { name: "Tvorog", measure: "400 g" },
+      { name: "Tuxum", measure: "1 dona" },
+      { name: "Un", measure: "3 osh qoshiq" },
       { name: "Shakar", measure: "2 osh qoshiq" },
-      { name: "Yog'", measure: "qovurish uchun", key: "Yog'" },
-      { name: "Qatiq yoki qaymoq", measure: "tortish uchun", key: "Qatiq/Kefir" },
+      { name: "Yog'", measure: "qovurish uchun" },
+      { name: "Qatiq yoki qaymoq", measure: "tortish uchun" },
     ],
     steps: [
       { text: "Tvorog, tuxum va shakarni yaxshilab aralashtiring." },
@@ -199,11 +199,3 @@ export const LOCAL_RECIPES: Recipe[] = [
   },
 ];
 
-export function findLocal(id: string) {
-  return LOCAL_RECIPES.find((r) => r.id === id);
-}
-
-export function missingFor(recipe: Recipe, fridge: string[]) {
-  const keys = [...new Set(recipe.ingredients.map((i) => i.key).filter((k): k is string => !!k))];
-  return keys.filter((k) => !fridge.includes(k));
-}

@@ -1,21 +1,19 @@
-export type Ingredient = { name: string; measure: string; key?: string };
+export type Ingredient = { name: string; measure: string };
 export type Step = { text: string; minutes?: number };
+export type DishKind = "Suyuq ovqat" | "Quyuq ovqat" | "Xamirli ovqat" | "Salat" | "Desert";
 
-export type RecipeSummary = {
+export type Recipe = {
   id: string;
   source: "local" | "global";
   title: string;
   image: string;
-  time?: number;
+  time: number;
   easy?: boolean;
-  cuisine?: string;
-  category?: string;
-};
-
-export type Recipe = RecipeSummary & {
+  cuisine: string;
+  kind: DishKind;
   ingredients: Ingredient[];
   steps: Step[];
-  youtube?: string;
+  youtubeId?: string;
 };
 
 export type ShoppingItem = { id: string; text: string; done: boolean };
